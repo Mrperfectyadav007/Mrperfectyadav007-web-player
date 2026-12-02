@@ -1,0 +1,22 @@
+name: Mini App checks
+
+on:
+  push:
+    branches: [master, chore/repo-polish]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-miniapp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate Mini App launcher
+        run: python scripts/check_miniapp.py
